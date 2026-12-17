@@ -8,7 +8,9 @@ services:
   mysql:
     build: ./mysql
     volumes:
+
       - ./sql:/root/sql
+      - ./sql:/docker-entrypoint-initdb.d
       - db_data:/var/lib/mysql
     restart: always
     environment:
